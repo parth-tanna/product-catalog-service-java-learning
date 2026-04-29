@@ -1,11 +1,13 @@
 package com.example.service;
 
 import com.example.model.Product;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class ProductService {
 
     private final List<Product> products = new ArrayList<>();
