@@ -4,7 +4,8 @@ import com.example.dto.ProductDTO;
 import com.example.exception.ProductNotFoundException;
 import com.example.model.Product;
 import com.example.repository.ProductRepository;
-import jakarta.annotation.PostConstruct;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,19 +20,8 @@ public class ProductService {
         this.repository = repository;
     }
 
-    @PostConstruct
-    void seed() {
-        if (repository.count() == 0) {
-            save(new ProductDTO("Laptop", 1200.00));
-            save(new ProductDTO("Phone", 800.00));
-            save(new ProductDTO("Headphones", 150.00));
-            save(new ProductDTO("Keyboard", 75.00));
-            save(new ProductDTO("Monitor", 450.00));
-        }
-    }
-
-    public List<Product> getAllProducts() {
-        return repository.findAll();
+    public Page<Product> getAllProducts(Pageable pageable) {
+        return repository.findAll(pageable);
     }
 
     public List<Product> getProductsAbovePrice(double price) {
@@ -55,7 +45,9 @@ public class ProductService {
     }
 
     public Product save(ProductDTO dto) {
-        Product product = new Product(null, dto.getName(), dto.getPrice());
+        Product product = new Product();
+        product.setName(dto.getName());
+        product.setPrice(dto.getPrice());
         return repository.save(product);
     }
 }
